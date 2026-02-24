@@ -20,6 +20,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { PageHeader } from "@/components/ui-parts/page-header"
+import { stepImages } from "@/lib/step-images"
+import Image from "next/image"
 import {
   AlertTriangle,
   Phone,
@@ -271,6 +273,46 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
                 ) : (
                   <p className="text-sm text-card-foreground leading-relaxed whitespace-pre-wrap">{aiGuidance}</p>
                 )}
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Visual Step-by-Step Guide */}
+          {injury && stepImages[injury] && (
+            <Card className="border-primary/20 overflow-hidden">
+              <CardHeader className="pb-2 px-4 pt-4">
+                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-card-foreground">
+                  <CheckCircle2 className="h-4 w-4 text-primary" />
+                  {lang === "en" ? "Step-by-Step Visual Guide" : "चरण-दर-चरण दृश्य मार्गदर्शिका"}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 pb-4">
+                <div className="space-y-4">
+                  {stepImages[injury].map((step, i) => (
+                    <div
+                      key={i}
+                      className="relative rounded-xl border border-border bg-secondary/40 overflow-hidden"
+                    >
+                      <div className="flex items-center gap-2 px-3 py-2 bg-primary/10 border-b border-border">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                          {i + 1}
+                        </span>
+                        <span className="text-sm font-medium text-foreground leading-snug">
+                          {step.label[lang]}
+                        </span>
+                      </div>
+                      <div className="relative aspect-[16/10] w-full">
+                        <Image
+                          src={step.src}
+                          alt={step.label[lang]}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 500px"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           )}
