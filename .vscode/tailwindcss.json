@@ -1,0 +1,114 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "at": "@tailwind",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@import",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@custom-variant",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@theme",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@layer",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@apply",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@config",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@source",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@utility",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@variant",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@responsive",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "at": "@dark",
+      "references": [
+        {
+          "type": "transitive",
+          "value": "tailwindcss"
+        }
+      ]
+    }
+  ]
+}
+

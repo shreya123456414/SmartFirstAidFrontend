@@ -3,19 +3,24 @@ export type Language = "en" | "hi"
 export const translations: Record<Language, Record<string, string>> = {
   en: {
     // App
-    appName: "First Aid Guide",
-    appTagline: "Smart First Aid Recommendation System",
+    appName: "Smart First Aid Recommendation System",
+    appTagline: "Empowering rapid response through smart recommendations.",
     disclaimer: "This system provides first aid guidance only. It does not diagnose diseases or prescribe medicine.",
 
     // Auth
     login: "Login",
+    email: "Email",
+    password: "Password",
     username: "Username",
     pin: "PIN",
     mobileNumber: "Mobile Number",
+    loginWithEmail: "Login with Email",
     loginWithUsername: "Login with Username",
     loginWithMobile: "Login with Mobile",
     emergencyAccess: "Emergency Quick Access",
     emergencyAccessDesc: "Skip login for emergency situations",
+    enterEmail: "Enter your email",
+    enterPassword: "Enter your password",
     enterUsername: "Enter your username",
     enterPin: "Enter 4-digit PIN",
     enterMobile: "Enter mobile number",
@@ -71,6 +76,8 @@ export const translations: Record<Language, Record<string, string>> = {
     foodPoisoning: "Food Poisoning",
     noseBleeding: "Nose Bleeding",
     
+  
+  
     // Symptoms
     symptoms: "Symptoms",
     describeSymptoms: "Describe the symptoms",
@@ -97,6 +104,7 @@ export const translations: Record<Language, Record<string, string>> = {
     injurySummary: "Injury Summary",
     riskScore: "Risk Score",
     severityLevel: "Severity Level",
+    severity: "Severity",
     mild: "Mild",
     serious: "Serious",
     emergency: "Emergency",
@@ -131,9 +139,7 @@ export const translations: Record<Language, Record<string, string>> = {
     save: "Save",
     continue: "Continue",
     getGuidance: "Get First Aid Guidance",
-    aiEnhanced: "AI-Enhanced Guidance",
     loading: "Loading...",
-    generating: "Generating personalized guidance...",
   },
   hi: {
     // App
@@ -143,13 +149,18 @@ export const translations: Record<Language, Record<string, string>> = {
 
     // Auth
     login: "लॉगिन",
+    email: "ईमेल",
+    password: "पासवर्ड",
     username: "उपयोगकर्ता नाम",
     pin: "पिन",
     mobileNumber: "मोबाइल नंबर",
+    loginWithEmail: "ईमेल से लॉगिन",
     loginWithUsername: "उपयोगकर्ता नाम से लॉगिन",
     loginWithMobile: "मोबाइल से लॉगिन",
     emergencyAccess: "आपातकालीन त्वरित पहुंच",
     emergencyAccessDesc: "आपातकालीन स्थिति में लॉगिन छोड़ें",
+    enterEmail: "अपना ईमेल दर्ज करें",
+    enterPassword: "अपना पासवर्ड दर्ज करें",
     enterUsername: "अपना उपयोगकर्ता नाम दर्ज करें",
     enterPin: "4 अंकों का पिन दर्ज करें",
     enterMobile: "मोबाइल नंबर दर्ज करें",
@@ -193,7 +204,7 @@ export const translations: Record<Language, Record<string, string>> = {
     heartDisease: "हृदय रोग",
     epilepsy: "मिर्गी",
     none: "कोई नहीं",
-    
+     
     // Injury Selection
     selectInjury: "चोट का प्रकार चुनें",
     whatHappened: "क्या हुआ?",
@@ -204,6 +215,10 @@ export const translations: Record<Language, Record<string, string>> = {
     fever: "बुखार",
     foodPoisoning: "खाद्य विषाक्तता",
     noseBleeding: "नाक से खून",
+    
+    
+  
+    
     
     // Symptoms
     symptoms: "लक्षण",
@@ -231,6 +246,7 @@ export const translations: Record<Language, Record<string, string>> = {
     injurySummary: "चोट सारांश",
     riskScore: "जोखिम स्कोर",
     severityLevel: "गंभीरता स्तर",
+    severity: "गंभीरता",
     mild: "हल्का",
     serious: "गंभीर",
     emergency: "आपातकाल",
@@ -265,9 +281,7 @@ export const translations: Record<Language, Record<string, string>> = {
     save: "सहेजें",
     continue: "जारी रखें",
     getGuidance: "प्राथमिक चिकित्सा मार्गदर्शन प्राप्त करें",
-    aiEnhanced: "AI-संवर्धित मार्गदर्शन",
     loading: "लोड हो रहा है...",
-    generating: "व्यक्तिगत मार्गदर्शन बनाया जा रहा है...",
   },
 }
 

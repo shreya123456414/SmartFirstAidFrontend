@@ -31,10 +31,10 @@ export function SymptomsPage({ lang, onNext, onBack }: SymptomsPageProps) {
     onNext()
   }
 
-  const painLevels: Array<{ value: PainLevel; key: string; color: string }> = [
-    { value: "low", key: "low", color: "text-success" },
-    { value: "medium", key: "medium", color: "text-warning-foreground" },
-    { value: "high", key: "high", color: "text-emergency" },
+  const painLevels: Array<{ value: PainLevel; key: string }> = [
+    { value: "low", key: "low" },
+    { value: "medium", key: "medium" },
+    { value: "high", key: "high" },
   ]
 
   return (
@@ -52,7 +52,7 @@ export function SymptomsPage({ lang, onNext, onBack }: SymptomsPageProps) {
                 onValueChange={(val) => setData((d) => ({ ...d, painLevel: val as PainLevel }))}
                 className="flex gap-2"
               >
-                {painLevels.map(({ value, key, color }) => (
+                {painLevels.map(({ value, key }) => (
                   <label
                     key={value}
                     className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${

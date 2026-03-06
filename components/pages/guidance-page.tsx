@@ -1,6 +1,5 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import type { Language } from "@/lib/translations"
 import { t } from "@/lib/translations"
 import {
@@ -32,7 +31,6 @@ import {
   ShieldCheck,
   Stethoscope,
   Package,
-  Sparkles,
   RotateCcw,
   Building2,
   Droplets,
@@ -113,9 +111,6 @@ function BulletList({ items, type = "default" }: { items: string[]; type?: "do" 
 }
 
 export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
-  const [aiGuidance, setAiGuidance] = useState<string | null>(null)
-  const [aiLoading, setAiLoading] = useState(false)
-
   const injury = getSelectedInjury()
   const symptoms = getSymptoms()
   const profile = getProfile()
@@ -125,30 +120,6 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
   const severity = getSeverity(riskScore)
   const guidance = injury ? getGuidance(injury, lang) : null
   const hospitals = city ? hospitalData[city] || [] : []
-
-  useEffect(() => {
-    if (injury && symptoms) {
-      setAiLoading(true)
-      fetch("/api/guidance", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          injuryType: injury,
-          symptoms,
-          profile,
-          language: lang,
-          riskScore,
-          severity,
-        }),
-      })
-        .then((r) => r.json())
-        .then((data) => {
-          if (data.guidance) setAiGuidance(data.guidance)
-        })
-        .catch(() => {})
-        .finally(() => setAiLoading(false))
-    }
-  }, [injury, symptoms, profile, lang, riskScore, severity])
 
   if (!injury || !symptoms || !guidance) {
     return (
@@ -163,7 +134,7 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
 
   const isEmergency = severity === "emergency"
 
-  return (
+   return (
     <div className="flex min-h-screen flex-col bg-background">
       <PageHeader title={t(lang, "injurySummary")} onBack={onBack} />
 
@@ -209,7 +180,6 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
           </div>
         )}
 
-        <div className="space-y-3 px-4 py-4 max-w-lg mx-auto">
           {/* Risk Score Card */}
           <Card className={`border-2 ${
             severity === "mild" ? "border-success/30" :
@@ -235,6 +205,7 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
             </CardContent>
           </Card>
 
+
           {/* Patient + Injury Summary */}
           <div className="grid grid-cols-2 gap-3">
             <Card className="border-border">
@@ -256,26 +227,6 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
               </CardContent>
             </Card>
           </div>
-
-          {/* AI Enhanced Guidance */}
-          {(aiLoading || aiGuidance) && (
-            <Card className="border-primary/30 bg-primary/5">
-              <CardContent className="p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-semibold text-foreground">{t(lang, "aiEnhanced")}</span>
-                </div>
-                {aiLoading ? (
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                    {t(lang, "generating")}
-                  </div>
-                ) : (
-                  <p className="text-sm text-card-foreground leading-relaxed whitespace-pre-wrap">{aiGuidance}</p>
-                )}
-              </CardContent>
-            </Card>
-          )}
 
           {/* Visual Step-by-Step Guide */}
           {injury && stepImages[injury] && (
@@ -301,7 +252,7 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
                           {step.label[lang]}
                         </span>
                       </div>
-                      <div className="relative aspect-[16/10] w-full">
+                      <div className="relative aspect-16/10 w-full">
                         <Image
                           src={step.src}
                           alt={step.label[lang]}
@@ -316,7 +267,6 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
               </CardContent>
             </Card>
           )}
-
           {/* Required Materials */}
           <Section icon={Package} title={t(lang, "requiredMaterials")} iconColor="text-accent">
             <BulletList items={guidance.materials} />
@@ -357,7 +307,7 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
             <BulletList items={guidance.whenToSeeDoctor} />
           </Section>
 
-          {/* Estimated Recovery */}
+           {/* Estimated Recovery */}
           {severity === "mild" && (
             <Card className="border-success/30 bg-success/5">
               <CardContent className="flex items-center gap-3 p-4">
@@ -369,6 +319,7 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
               </CardContent>
             </Card>
           )}
+
 
           {/* Nearby Hospitals */}
           {hospitals.length > 0 && (
@@ -402,6 +353,6 @@ export function GuidancePage({ lang, onBack, onRestart }: GuidancePageProps) {
           </div>
         </div>
       </div>
-    </div>
+    
   )
 }

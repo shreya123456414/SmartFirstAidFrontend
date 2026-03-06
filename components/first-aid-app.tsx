@@ -19,6 +19,7 @@ import { GuidancePage } from "./pages/guidance-page"
 import { FirstAidTipsPage } from "./pages/first-aid-tips-page"
 import { HospitalsPage } from "./pages/hospitals-page"
 import { LanguageToggle } from "./ui-parts/language-toggle"
+import { SearchResultsPage } from "@/components/pages/search-results-page"
 
 export type AppPage =
   | "auth"
@@ -30,12 +31,14 @@ export type AppPage =
   | "guidance"
   | "tips"
   | "hospitals"
+  | "searchResults"
 
 export function FirstAidApp() {
   const [lang, setLang] = useState<Language>("en")
   const [page, setPage] = useState<AppPage>("auth")
   const [isEmergency, setIsEmergency] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [searchResult] = useState<any>(null)
 
   useEffect(() => {
     setMounted(true)
@@ -105,7 +108,11 @@ export function FirstAidApp() {
         <ProfilePage lang={lang} onBack={() => navigate("home")} />
       )}
       {page === "injury" && (
-        <InjurySelectionPage lang={lang} onNext={() => navigate("symptoms")} onBack={() => navigate("home")} />
+        <InjurySelectionPage 
+          lang={lang} 
+          onBack={() => navigate("home")} 
+          onNext={() => navigate("symptoms")}
+        />
       )}
       {page === "symptoms" && (
         <SymptomsPage lang={lang} onNext={() => navigate("location")} onBack={() => navigate("injury")} />
@@ -122,6 +129,14 @@ export function FirstAidApp() {
       {page === "hospitals" && (
         <HospitalsPage lang={lang} onBack={() => navigate("home")} />
       )}
+      {page === "searchResults" && (
+        <SearchResultsPage
+          results={searchResult}
+          onBack={() => navigate("injury")}
+          lang={lang}
+        />
+      )}
     </div>
   )
 }
+

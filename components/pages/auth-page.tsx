@@ -3,14 +3,14 @@
 import { useState } from "react"
 import type { Language } from "@/lib/translations"
 import { t } from "@/lib/translations"
-import { loginUser, loginByMobile, registerUser } from "@/lib/store"
+import { loginUser, loginByMobile, registerUser } from "@/lib/auth"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { LanguageToggle } from "@/components/ui-parts/language-toggle"
-import { Heart, AlertTriangle, User, Phone } from "lucide-react"
+import { Heart, AlertTriangle, User, Phone, Mail } from "lucide-react"
 
 interface AuthPageProps {
   lang: Language
@@ -21,51 +21,61 @@ interface AuthPageProps {
 
 export function AuthPage({ lang, onLogin, onEmergency, onLanguageChange }: AuthPageProps) {
   const [isRegister, setIsRegister] = useState(false)
-  const [username, setUsername] = useState("")
+  const [email, setEmail] = useState("")
   const [pin, setPin] = useState("")
   const [mobile, setMobile] = useState("")
   const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
 
-  const handleUsernameLogin = () => {
+  const handleEmailLogin = async () => {
     setError("")
-    if (!username || !pin) {
+    if (!email || !pin) {
       setError(lang === "en" ? "Please fill all fields" : "कृपया सभी फ़ील्ड भरें")
       return
     }
-    if (loginUser(username, pin)) {
-      onLogin(username)
+    setLoading(true)
+    const success = await loginUser(email, pin)
+    setLoading(false)
+    if (success) {
+      onLogin(email)
     } else {
-      setError(lang === "en" ? "Invalid username or PIN" : "अमान्य उपयोगकर्ता नाम या पिन")
+      setError(lang === "en" ? "Invalid email or PIN" : "अमान्य ईमेल या पिन")
     }
   }
 
-  const handleMobileLogin = () => {
+  const handleMobileLogin = async () => {
     setError("")
     if (!mobile || mobile.length < 10) {
       setError(lang === "en" ? "Enter a valid mobile number" : "एक वैध मोबाइल नंबर दर्ज करें")
       return
     }
-    if (loginByMobile(mobile)) {
+    setLoading(true)
+    const success = await loginByMobile(mobile)
+    setLoading(false)
+    if (success) {
       onLogin(mobile)
     } else {
       setError(lang === "en" ? "Mobile number not found" : "मोबाइल नंबर नहीं मिला")
     }
   }
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     setError("")
-    if (!username || !pin) {
+    if (!email || !pin) {
       setError(lang === "en" ? "Please fill all fields" : "कृपया सभी फ़ील्ड भरें")
       return
     }
-    if (pin.length !== 4 || !/^\d+$/.test(pin)) {
-      setError(lang === "en" ? "PIN must be 4 digits" : "पिन 4 अंकों का होना चाहिए")
+    if (pin.length < 6) {
+      setError(lang === "en" ? "PIN must be at least 6 characters" : "पिन कम से कम 6 अक्षरों का होना चाहिए")
       return
     }
-    if (registerUser(username, pin, mobile)) {
-      onLogin(username)
+    setLoading(true)
+    const success = await registerUser(email, pin, mobile)
+    setLoading(false)
+    if (success) {
+      onLogin(email)
     } else {
-      setError(lang === "en" ? "Username already exists" : "उपयोगकर्ता नाम पहले से मौजूद है")
+      setError(lang === "en" ? "Email already exists or invalid" : "ईमेल पहले से मौजूद है या अमान्य")
     }
   }
 
@@ -111,11 +121,11 @@ export function AuthPage({ lang, onLogin, onEmergency, onLanguageChange }: AuthP
           </CardHeader>
           <CardContent>
             {!isRegister ? (
-              <Tabs defaultValue="username" className="w-full">
+              <Tabs defaultValue="email" className="w-full">
                 <TabsList className="grid w-full grid-cols-2 mb-4">
-                  <TabsTrigger value="username" className="gap-1.5 text-xs">
-                    <User className="h-3 w-3" />
-                    {t(lang, "loginWithUsername")}
+                  <TabsTrigger value="email" className="gap-1.5 text-xs">
+                    <Mail className="h-3 w-3" />
+                    {t(lang, "loginWithEmail")}
                   </TabsTrigger>
                   <TabsTrigger value="mobile" className="gap-1.5 text-xs">
                     <Phone className="h-3 w-3" />
@@ -123,30 +133,30 @@ export function AuthPage({ lang, onLogin, onEmergency, onLanguageChange }: AuthP
                   </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="username" className="space-y-3">
+                <TabsContent value="email" className="space-y-3">
                   <div className="space-y-1.5">
-                    <Label htmlFor="username" className="text-foreground">{t(lang, "username")}</Label>
+                    <Label htmlFor="email" className="text-foreground">{t(lang, "email")}</Label>
                     <Input
-                      id="username"
-                      placeholder={t(lang, "enterUsername")}
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
+                      id="email"
+                      type="email"
+                      placeholder={t(lang, "enterEmail")}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="pin" className="text-foreground">{t(lang, "pin")}</Label>
+                    <Label htmlFor="pin" className="text-foreground">{t(lang, "password")}</Label>
                     <Input
                       id="pin"
                       type="password"
-                      maxLength={4}
-                      placeholder={t(lang, "enterPin")}
+                      placeholder={t(lang, "enterPassword")}
                       value={pin}
                       onChange={(e) => setPin(e.target.value)}
                     />
                   </div>
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button onClick={handleUsernameLogin} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-                    {t(lang, "login")}
+                  <Button onClick={handleEmailLogin} disabled={loading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                    {loading ? (lang === "en" ? "Loading..." : "लोड हो रहा है...") : t(lang, "login")}
                   </Button>
                 </TabsContent>
 
@@ -163,29 +173,29 @@ export function AuthPage({ lang, onLogin, onEmergency, onLanguageChange }: AuthP
                     />
                   </div>
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button onClick={handleMobileLogin} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-                    {t(lang, "login")}
+                  <Button onClick={handleMobileLogin} disabled={loading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                    {loading ? (lang === "en" ? "Loading..." : "लोड हो रहा है...") : t(lang, "login")}
                   </Button>
                 </TabsContent>
               </Tabs>
             ) : (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="reg-username" className="text-foreground">{t(lang, "username")}</Label>
+                  <Label htmlFor="reg-email" className="text-foreground">{t(lang, "email")}</Label>
                   <Input
-                    id="reg-username"
-                    placeholder={t(lang, "enterUsername")}
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    id="reg-email"
+                    type="email"
+                    placeholder={t(lang, "enterEmail")}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="reg-pin" className="text-foreground">{t(lang, "pin")}</Label>
+                  <Label htmlFor="reg-pin" className="text-foreground">{t(lang, "password")}</Label>
                   <Input
                     id="reg-pin"
                     type="password"
-                    maxLength={4}
-                    placeholder={t(lang, "enterPin")}
+                    placeholder={t(lang, "enterPassword")}
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
                   />
@@ -202,8 +212,8 @@ export function AuthPage({ lang, onLogin, onEmergency, onLanguageChange }: AuthP
                   />
                 </div>
                 {error && <p className="text-sm text-destructive">{error}</p>}
-                <Button onClick={handleRegister} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-                  {t(lang, "createAccount")}
+                <Button onClick={handleRegister} disabled={loading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  {loading ? (lang === "en" ? "Creating..." : "बना रहा है...") : t(lang, "createAccount")}
                 </Button>
               </div>
             )}

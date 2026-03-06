@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,7 +9,7 @@
   --card-foreground: oklch(0.15 0.01 220);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.01 220);
-  --primary: oklch(0.55 0.15 220);
+  --primary: oklch(54.236% 0.109 232.91);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.95 0.01 200);
   --secondary-foreground: oklch(0.25 0.02 220);
@@ -47,7 +46,7 @@
 
 .dark {
   --background: oklch(0.13 0.01 220);
-  --foreground: oklch(0.95 0.005 200);
+  --foreground: oklch(90.861% 0.00942 232.774);
   --card: oklch(0.17 0.01 220);
   --card-foreground: oklch(0.95 0.005 200);
   --popover: oklch(0.17 0.01 220);
@@ -135,9 +134,11 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--border);
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
   }
 }
+
